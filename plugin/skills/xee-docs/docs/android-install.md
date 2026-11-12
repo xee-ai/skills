@@ -17,7 +17,7 @@ Until the first release, build the library from the SDK repository with `./gradl
 // settings.gradle.kts: add mavenLocal() to dependencyResolutionManagement.repositories
 // app/build.gradle.kts
 dependencies {
-    implementation("ai.xee:xee-android:0.1.0-preview")
+    implementation("ai.xee:xee-android:0.1.0")
 }
 ```
 

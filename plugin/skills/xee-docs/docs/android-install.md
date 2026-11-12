@@ -1,7 +1,7 @@
 Add the Xee SDK to your Android app with Gradle, then activate it once at launch with your SDK key. Every other SDK call depends on this step.
 
 > [!IMPORTANT]
-> The Android SDK is in preview and is not on Maven Central yet. Use it with Google Play license testers until the checks in [Test Android purchases](/docs/android-sandbox-testing) pass.
+> The Android SDK is not on Maven Central yet. Before you release, run the checks in [Test Android purchases](/docs/android-sandbox-testing) with a Google Play license tester.
 
 ## Requirements
 

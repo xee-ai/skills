@@ -16,7 +16,7 @@ Subscriptions are the part of an app nobody wants to build and everybody has to:
   Adding the XeeSDK-iOS package, activating it, loading the paywall…
 ```
 
-**Supported platforms:** iOS (Swift). Android (Kotlin) is a preview, for `xee-integration` and the docs only.
+**Supported platforms:** iOS (Swift) and Android (Kotlin). Android is covered by `xee-integration` and the docs.
 
 ## The toolkit
 

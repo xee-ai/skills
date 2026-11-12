@@ -1,7 +1,7 @@
 Buy each product with a Google Play license tester before you release, and check that the purchase reaches Xee. License testers pay nothing, and their subscriptions renew in minutes.
 
 > [!IMPORTANT]
-> Xee's Android support is a preview. It has been tested against stand-ins built from Google's documents, not yet against Google itself. Run every check below before you sell to real customers, and tell Xee if one fails.
+> Run every check below before you sell to real customers, and tell Xee if one fails.
 
 ## 1. Prepare
 

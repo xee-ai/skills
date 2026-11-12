@@ -1,6 +1,6 @@
 ---
 name: xee-integration
-description: Use when someone wants in-app purchases or subscriptions working in an iOS (Swift) app with Xee, from an empty project to a first sandbox purchase. Triggers on "add subscriptions to my app", "integrate Xee", "set up in-app purchases", "add a paywall", "add the Xee SDK", "install Xee", "make purchases work", "add a restore button", "unlock premium after purchase", "identify my users", "show a paywall from Xee". Adds the SDK with Swift Package Manager, activates it with the app's SDK key, identifies users, loads a paywall and its values, makes and restores purchases, reads subscription status, logs paywall views, and gets to a first sandbox purchase. It does not replace Adapty, RevenueCat or existing purchase code (use `xee-migration`), does not diagnose a purchase that already fails or a missing event (use `purchase-testing`), does not answer a pure "how does X work" docs question (use `xee-docs`), and does not build or run paywall tests (use `paywall-tests`). Android is a preview: see the docs.
+description: Use when someone wants in-app purchases or subscriptions working in an iOS (Swift) app with Xee, from an empty project to a first sandbox purchase. Triggers on "add subscriptions to my app", "integrate Xee", "set up in-app purchases", "add a paywall", "add the Xee SDK", "install Xee", "make purchases work", "add a restore button", "unlock premium after purchase", "identify my users", "show a paywall from Xee". Adds the SDK with Swift Package Manager, activates it with the app's SDK key, identifies users, loads a paywall and its values, makes and restores purchases, reads subscription status, logs paywall views, and gets to a first sandbox purchase. It does not replace Adapty, RevenueCat or existing purchase code (use `xee-migration`), does not diagnose a purchase that already fails or a missing event (use `purchase-testing`), does not answer a pure "how does X work" docs question (use `xee-docs`), and does not build or run paywall tests (use `paywall-tests`). For Android, it follows the Android docs pages.
 ---
 
 # xee-integration
@@ -18,8 +18,7 @@ snippets. Before writing the code for any stage, fetch that stage's docs page (s
 "Read the docs first").
 
 **Platform.** This skill's stages are for iOS (Swift, Swift Package Manager, iOS 15+, Xcode 16+).
-If the project is Android (Kotlin), say in the first reply that Xee's Android SDK is a preview that
-has not yet run real Google Play purchases, then follow the `android-install`,
+If the project is Android (Kotlin), follow the `android-install`,
 `android-google-play-setup`, `android-paywalls`, `android-purchases` and `android-sandbox-testing`
 docs pages in that order, with the same yes before each edit. If it is Flutter, React Native, web or
 anything else, say so plainly and stop. Do not improvise a port.

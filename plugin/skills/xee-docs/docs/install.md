@@ -1,7 +1,7 @@
 Add the Xee SDK to your iOS app with Swift Package Manager, then activate it once at launch with your SDK key. Every other SDK call depends on this step.
 
 > [!NOTE]
-> Building for Android? See [Install & configure Android SDK](/docs/android-install). The Android SDK is in preview.
+> Building for Android? See [Install & configure Android SDK](/docs/android-install).
 
 ## Requirements
 

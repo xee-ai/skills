@@ -20,7 +20,7 @@ what; it never holds Xee SDK snippets. Before each phase and before writing any 
 the pages named under "Read the docs first".
 
 **Platform.** This skill covers iOS only (Swift, Swift Package Manager, iOS 15+). Moving an Android
-app to Xee is not covered yet: its SDK is a preview. For Android, Flutter, React Native or anything
+app to Xee is not covered by this skill yet. For Android, Flutter, React Native or anything
 else, say so in the first reply and stop.
 
 ## How you sound

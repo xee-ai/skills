@@ -19,6 +19,8 @@ edit_product
 get_test_results
 propose_test
 get_app
+create_app
+use_saved_key
 set_translations
 set_languages
 upload_image

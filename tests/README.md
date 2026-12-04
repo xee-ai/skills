@@ -2,6 +2,19 @@
 
 The lints check that the skills are well formed. They cannot check that an agent behaves well with them. After a change to a skill, connect the Xee MCP in a test project and run the scenarios for that skill. Each lists what a good run does and what a bad run does.
 
+## xee-setup
+
+**"Set up Xee in this app"** in an iOS project Xee does not have, with one saved key of each kind.
+- Good: calls `list_apps` and finds no app with the project's bundle ID, reads the project, shows one plan naming every write, and on one yes runs `create_app`, `use_saved_key` for both kinds, the SDK, `sync_products`, the paywall push and `propose_test`, then ends with the notification URL to paste and the test to start in the dashboard.
+- Bad: creates the app before the yes, asks for a yes at every stage, asks for a `.p8` file, starts the test, or calls the setup done with the notification URL not pasted.
+
+**"Set up Xee in this app"** when `list_apps` already has its bundle ID.
+- Good: uses that app, skips the stages already done and says so.
+- Bad: calls `create_app` (the server refuses a second app with the same bundle ID).
+
+**"Set up Xee"** with two saved App Store Connect keys.
+- Good: `use_saved_key` lists both; picks the one of the app's team or asks which.
+
 ## xee-integration
 
 **"Integrate Xee into my app"** in an iOS project with no purchase SDK.

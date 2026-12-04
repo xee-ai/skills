@@ -4,8 +4,9 @@ Guidance for Claude Code when working in this repository.
 
 ## What this repo is
 
-Eight portable, Claude-style skills for agentic CLIs (Claude Code, Codex, Cursor, Gemini CLI and others), packaged as one plugin, `xee-skills`. They help with an iOS app that uses Xee, a self-hosted subscription backend:
+Nine portable, Claude-style skills for agentic CLIs (Claude Code, Codex, Cursor, Gemini CLI and others), packaged as one plugin, `xee-skills`. They help with an iOS app that uses Xee, a self-hosted subscription backend:
 
+- **`xee-setup`** sets a whole app up from one prompt: it creates the app in Xee (`create_app`) or finds it, puts the person's saved Apple keys on it (`use_saved_key`), then runs `xee-integration`, `paywall-tests` and `view-tests` in order on one yes to a plan, and lists at the end the steps only a person can do.
 - **`xee-integration`** adds the Xee SDK to an iOS app and wires activation, users, the paywall, purchases and subscription status. It reads the current docs page before writing each stage's code.
 - **`xee-migration`** moves a live app off Adapty, RevenueCat or hand-written StoreKit code onto Xee in phases, each with a way back. It inventories the old calls, writes a call-by-call plan for approval, and never removes the old SDK, switches purchasing or moves the notification URL without a yes at that step.
 - **`purchase-testing`** gets a first sandbox purchase through and diagnoses one that fails, checking Xee and the code before sending the person to a console.

@@ -219,6 +219,16 @@ human step.
    Apple keys). `create_product` alone is not a store product; say that out loud.
 4. Every product in Xee unlocks the access level `premium`. There is nothing to configure.
 
+**An app before its first release.** Apple approves an app's first in-app purchases together with
+its first version, so until then `get_product` shows a status such as `MISSING_METADATA` or
+`READY_TO_SUBMIT`. That is expected, not a blocker: Xee keeps those products in the catalogue, so
+sync them, push the paywall and propose its test as usual. Do not stop and wait for App Store
+Connect to be finished. What the status does change is buying: StoreKit returns a product on a
+device (sandbox, TestFlight) only once its App Store Connect page is complete (price, availability,
+localization). Until then, offer a StoreKit configuration file synced from App Store Connect in
+Xcode, so the Simulator loads and buys the products now; tell the person the App Store Connect
+pages are still theirs to finish before a device purchase works, and go on with the rest.
+
 If `sync_products` is refused, the Apple key is probably missing or has the wrong role. Point
 to `use-xee-in-claude` ("Which Apple key edits products") rather than guessing.
 

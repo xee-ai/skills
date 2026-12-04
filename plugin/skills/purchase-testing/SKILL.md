@@ -155,7 +155,11 @@ verdict.
     have a product with this ID, or Xee cannot read App Store Connect. The message says
     which. Where it is only "cannot read", you have no view of Apple's side: say so.
   - the status is a not-ready state (for example missing metadata): StoreKit will not
-    return the product. The status strings are Apple's own; quote the one you see.
+    return the product on a device. The status strings are Apple's own; quote the one you see.
+    Before an app's first release this is normal (Apple approves its first products with its
+    first version): the product still belongs in Xee and its paywall. To test now, use a
+    StoreKit configuration file synced from App Store Connect in the Simulator; a device
+    purchase waits until the product's App Store Connect page is complete.
   - Xee's price or name differs from Apple's: run `sync_products` for that product, then
     re-read. It reads from App Store Connect into Xee; it changes nothing at Apple.
 - A product that Xee has but Apple lacks is fixed in App Store Connect or by

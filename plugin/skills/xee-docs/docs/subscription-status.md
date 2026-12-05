@@ -63,7 +63,7 @@ A user who turns off auto-renew keeps `isActive` true until `expiresAt`. The pro
 
 ## Listen for profile updates
 
-To keep the latest profile without asking for it, set a delegate. The SDK calls `didLoadLatestProfile(_:)` whenever it loads a newer profile, including after a purchase and on its regular refresh while the app is open (about once a minute). A renewal, a cancellation or a refund reaches the profile through Apple's notification, and a later refresh brings it to the app.
+To keep the latest profile without asking for it, set a delegate. The SDK calls `didLoadLatestProfile(_:)` whenever it loads a newer profile, including after a purchase and on its regular refresh while the app is in the foreground (when the profile is five minutes old). A renewal, a cancellation or a refund reaches the profile through Apple's notification, and a later refresh brings it to the app.
 
 ```swift snippet="profile-delegate"
 import Xee
@@ -122,7 +122,7 @@ Task {
 
 ## The cached profile
 
-The SDK keeps the last profile it loaded on the device. `getProfile()` falls back to it when the server cannot be reached, and the delegate receives it at launch. It is refreshed by every purchase, restore and profile update, and by the SDK's own sync about once a minute while the app is open.
+The SDK keeps the last profile it loaded on the device. `getProfile()` falls back to it when the server cannot be reached, and the delegate receives it at launch. It is refreshed by every purchase, restore and profile update, and by the SDK's own sync when it is five minutes old while the app is in the foreground. The sync pauses in the background.
 
 `getProfile()` uses that saved profile without a network call when the server confirmed it less than 5 minutes ago. Pass `maxAge` (in seconds) to change that; `0` always asks the server:
 

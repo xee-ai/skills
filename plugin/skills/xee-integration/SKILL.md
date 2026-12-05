@@ -93,7 +93,7 @@ The `xee` MCP server. Real tools only:
 | `list_apps`, `get_app` | Find the app's Xee ID (all stages that need an `app`), and read its setup values: `sdk_key`, `bundle_id`, `apple_app_id`, and `in_app_purchase_key` (`true` or `false`: whether the key is set, never the key). |
 | `list_docs`, `get_doc` | Read the docs, as above. |
 | `list_products`, `get_product` | See which products Xee has, and one product's status. |
-| `create_product` | Add a product to **Xee** (USD price, period, access `premium`). It does **not** create it in App Store Connect. |
+| `create_product` | Add a product to **Xee** (USD price, period, access `premium`). With `create_in_app_store_connect: true` it is also created in **App Store Connect** (group, display name in the app's primary language, the US price with Apple's equal price everywhere, availability), then read back; `missing` says what the person still finishes there. Only after a yes to the exact ID, kind and price. |
 | `sync_products` | Read the products from App Store Connect into Xee, for the app or one product. |
 | `list_paywalls`, `get_paywall` | See paywall IDs, whether each is live, its latest version, variables and products. |
 | `create_paywall` | Create an empty paywall (ID and name). Only in the paywall stage, only after confirmation. |
@@ -210,13 +210,15 @@ human step.
    after a yes; it changes nothing at Apple), then read it again. Never correct Xee with
    `edit_product`: with "Sync with App Store Connect" on, that changes the price at Apple. If
    they match, move on.
-2. If not: ask the user to create the in-app purchases in App Store Connect (complete
-   metadata, and the Paid Applications agreement active, or StoreKit returns no products).
-   Never assume it is done; ask.
-3. Then, **after a confirm** ("I'll add `<product ID>` to Xee as a weekly subscription at
-   $4.99 USD. This does not create it in App Store Connect. OK?"), call `create_product`,
-   or `sync_products` if the App Store Connect API key is already added in Xee (Settings,
-   Apple keys). `create_product` alone is not a store product; say that out loud.
+2. If not, and the App Store Connect key is set (`sync_products` works): offer to create them.
+   Name each product's ID (the bundle ID and the plan: `<bundle ID>.yearly`), kind, US price (one
+   of Apple's price points: $4.99, $9.99, $59.99) and display name, and say that App Store Connect
+   keeps a product ID for good, even after it is deleted. **After a yes**, call `create_product`
+   with `create_in_app_store_connect: true` for each. Then tell the person what `missing` lists,
+   always the review screenshot, and that the Paid Applications agreement must be active.
+3. Without that key, or if the person would rather do it themselves: ask them to create the
+   in-app purchases in App Store Connect, then `sync_products`. Never assume it is done; ask.
+   `create_product` without `create_in_app_store_connect: true` adds to Xee only; say that out loud.
 4. Every product in Xee unlocks the access level `premium`. There is nothing to configure.
 
 **An app before its first release.** Apple approves an app's first in-app purchases together with
@@ -326,7 +328,8 @@ sandbox account, tap restore.
   keep it out of the project, out of chats, and out of logs.
 - Never assume anything about App Store Connect (that a product exists, that the URL is
   pasted, that an agreement is active). Ask, or have the user check.
-- Never claim `create_product` made a product in App Store Connect.
+- Never claim `create_product` made a product in App Store Connect unless its answer has
+  `app_store_connect`; never call it with `create_in_app_store_connect: true` without a yes to that ID.
 - Never unlock content from the purchase call's success alone; wait for `premium`.
 - Never claim a purchase works until a sandbox purchase unlocked `premium` and appears in
   the dashboard. A verified check is not proof that notifications reach the server: say

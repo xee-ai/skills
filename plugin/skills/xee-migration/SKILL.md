@@ -95,7 +95,7 @@ skill does not, the page wins; say so.
 |---|---|
 | `list_apps`, `get_app` | The app's Xee ID and `sdk_key`, `bundle_id`, `apple_app_id`, and `in_app_purchase_key` (`true` or `false`: whether the key is set, never the key). |
 | `list_products`, `get_product` | Which products Xee has, and one product's status against App Store Connect. |
-| `create_product`, `sync_products` | Add a product to Xee, or read the products from App Store Connect into Xee. Only after a confirm. Neither creates anything in App Store Connect. |
+| `create_product`, `sync_products` | Add a product to Xee, or read the products from App Store Connect into Xee. Only after a confirm. A live app's products are already in App Store Connect: never pass `create_in_app_store_connect: true` here. |
 | `list_paywalls`, `get_paywall` | Paywall IDs, whether each is live, version, variables and products. |
 | `create_paywall`, `push_paywall` | Create a paywall the code asks for but Xee lacks, then give it a first version (`base_version` 0) with its products, variables and an HTML preview. Only after a confirm (phase 1). |
 | `list_docs`, `get_doc` | The docs, as above. |

@@ -19,6 +19,7 @@ get_product_extras
 set_product_review_note
 set_product_image
 set_retention_message
+submit_retention_message
 sync_products
 edit_product
 get_test_results

@@ -98,7 +98,7 @@ The `xee` MCP server. Real tools only:
 | `add_product_localizations` | Add a product's display name and description in more languages in App Store Connect (up to 30 and 55 characters). Only after a yes to the languages and the text. |
 | `get_product_extras` | Read what App Store Connect keeps beyond price and names: the review notes and screenshot, the promotional image, and a subscription's retention message. |
 | `set_product_review_note`, `set_product_image` | Set the Review Notes; upload (base64 PNG or JPEG, up to 4 MB) or remove the review screenshot or the 1024 × 1024 promotional image. Only after a yes; a screenshot from the Simulator of the paywall is what App Review wants. |
-| `set_retention_message` | Set a subscription's retention message in one language (header up to 66 characters, body up to 144). Only after a yes to the text; Apple reviews it, and the person submits it in App Store Connect. |
+| `set_retention_message`, `submit_retention_message` | Set a subscription's retention message in one language (header up to 66 characters, body up to 144), then send it to App Review. Each only after a yes; an app before its first release sends it with that version. |
 | `list_paywalls`, `get_paywall` | See paywall IDs, whether each is live, its latest version, variables and products. |
 | `create_paywall` | Create an empty paywall (ID and name). Only in the paywall stage, only after confirmation. |
 | `push_paywall` | Send a paywall version (HTML preview, products, variables). Only in the paywall stage, only after confirmation. |

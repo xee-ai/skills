@@ -374,7 +374,9 @@ writing a style:
   host and `data:` URIs. Take the asset's file from its `.imageset` (the dark-appearance file when
   its `Contents.json` has one and you draw dark) and scale it to twice the size it is drawn at,
   as JPEG (PNG only when it needs transparency), for example
-  `sips -Z 260 hero.png --out /tmp/hero.jpg -s format jpeg`, then pass its base64 as `data`. A PDF
+  `sips -Z 260 hero.png --out /tmp/hero.jpg -s format jpeg`, then call `upload_image` without
+  `data` and send the file to the `upload_url` it answers (`curl -sS -T /tmp/hero.jpg '<upload_url>'`),
+  whose answer has the `url`; never paste a file's base64 into a call. A PDF
   or SVG asset is rasterized to PNG first (`sips -s format png`); the tool takes PNG, JPEG, WebP
   or GIF up to 2 MB. Upload each file once and reuse its url; the same file always gets the same
   url, so a later push can link it again without uploading. If `upload_image` fails, inline the

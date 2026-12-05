@@ -56,7 +56,8 @@ Go in this order. After each, one line on what changed.
    with no products yet: the plan names each one to create (ID, kind, US price, display name), and
    the yes covers `create_product` with `create_in_app_store_connect: true` for exactly those. The
    review screenshot its `missing` lists comes after the run (stage 7): a Simulator screenshot of the
-   paywall, uploaded with `set_product_image` (`kind: review_screenshot`) for each product, and a
+   paywall, uploaded with `set_product_image` (`kind: review_screenshot`, no `data`: the file goes to
+   the `upload_url` it answers, with `curl -T`) for each product, and a
    line of `set_product_review_note` on where the paywall is. Both are in the plan if the person
    wants them; anything else in `missing` joins the pauses.
 5. **The paywall.** `paywall-tests`: make the app's paywall testable and push it, or, when the app

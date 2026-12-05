@@ -135,7 +135,7 @@ Say the app and paywall by the IDs you see in the dashboard. A few to start with
 | `get_ads_proposal` | One Apple Ads proposal and how each of its changes went once applied. |
 | `propose_ads_changes` | Suggests bid, budget, keyword and negative keyword changes, within Xee's limits. You tick the ones you want on To decide and apply them; nothing changes in Apple Ads before that. |
 | `set_languages` | Sets the languages your paywalls and views are offered in (App settings › App Languages), usually from your app's String Catalog. Claude shows you the list and saves it after you say yes. |
-| `upload_image` | Stores an image from your app's assets (PNG, JPEG, WebP or GIF, up to 2 MB) for a paywall or view preview and returns its link, so the preview shows your real artwork. Anyone with the link can see the image. |
+| `upload_image` | Stores an image from your app's assets (PNG, JPEG, WebP or GIF, up to 2 MB) for a paywall or view preview and returns its link, so the preview shows your real artwork. Claude sends the file itself to a one-time upload link the tool gives, from the terminal. Anyone with the link can see the image. |
 | `set_translations` | Saves translations of your paywall and view texts into those languages, usually from your String Catalog, after you say yes. See [Localization](/docs/localization). |
 | `list_docs` | The pages of these docs. |
 | `get_doc` | One page of these docs, as Markdown. |

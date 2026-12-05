@@ -95,6 +95,7 @@ The `xee` MCP server. Real tools only:
 | `list_products`, `get_product` | See which products Xee has, and one product's status. |
 | `create_product` | Add a product to **Xee** (USD price, period, access `premium`). With `create_in_app_store_connect: true` it is also created in **App Store Connect** (group, display name in the app's primary language, the US price with Apple's equal price everywhere, availability), then read back; `missing` says what the person still finishes there. Only after a yes to the exact ID, kind and price. |
 | `sync_products` | Read the products from App Store Connect into Xee, for the app or one product. |
+| `add_product_localizations` | Add a product's display name and description in more languages in App Store Connect (up to 30 and 55 characters). Only after a yes to the languages and the text. |
 | `list_paywalls`, `get_paywall` | See paywall IDs, whether each is live, its latest version, variables and products. |
 | `create_paywall` | Create an empty paywall (ID and name). Only in the paywall stage, only after confirmation. |
 | `push_paywall` | Send a paywall version (HTML preview, products, variables). Only in the paywall stage, only after confirmation. |

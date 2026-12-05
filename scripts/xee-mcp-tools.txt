@@ -14,6 +14,7 @@ push_view
 list_products
 get_product
 create_product
+add_product_localizations
 sync_products
 edit_product
 get_test_results

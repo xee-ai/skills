@@ -98,6 +98,12 @@ A color (a button, a background) and a design the app can draw in a few ways (pl
 - **A color test** shows B another color. The form has a color picker and its code.
 - **A design test** shows B another of the designs the code knows. The form lists them, and only those can be picked.
 
+## Tests with more than two sides
+
+A test of one value can try up to four values beside the one users have now: A, B, C, D and E, each shown to the same share of users. Use it to put several designs (a choice's options), headlines or prices against each other at once, then keep the best. On the new-test form, **+ Another value to try** adds C, then D and E. Claude and the agent can suggest one too.
+
+Each side needs about as many users as in an A/B test, so a test with more sides takes longer. The board shows every side's chance to be the best, and **Ship** works for any of them. A test that changes several values together stays A/B.
+
 ## Price wording tests
 
 A price on a paywall is written as text with placeholders the app fills from the plan, so a test can change how it reads without typing an amount. `{price}/{period}` reads "$59.99/year"; `{price_per_week}/week` reads "$1.15/week" for the same plan. The placeholders are `{price}`, `{period}`, `{price_per_day}`, `{price_per_week}`, `{price_per_month}`, `{price_per_year}` and `{trial}` (the free trial, such as "3 days"). Each country sees its own currency. A misspelt placeholder is refused.

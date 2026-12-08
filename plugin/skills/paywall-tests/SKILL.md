@@ -415,7 +415,10 @@ writing a style:
   switches on the string and falls back to the default for a name it does not know:
   `switch view.config.string("plan_layout", default: "list") { case "cards": PlanCards(); default: PlanList() }`.
   Only add an option the code really draws: a test can pick only declared options, and the agent
-  cannot invent one. In the html, wrap every option in the marked element, each in an element
+  cannot invent one. Several whole designs of one screen are one choice (`paywall_design`, its
+  options `classic`, `minimal`, `bold`), so one multi-arm test can put them all against each
+  other. Values every design shows (the headline, the button) keep one shared key, so a later test
+  on them works whichever design won; a value only one design has carries its name (`bold_badge`). In the html, wrap every option in the marked element, each in an element
   with `data-xee-option="name"` and no display style of its own, all but the default `hidden`:
   `<div data-xee="plan_layout"><div data-xee-option="list">…</div><div data-xee-option="cards" hidden>…</div></div>`.
 - A text that shows a price (a plan's price line, the button "Start for {price}/{period}") writes
@@ -568,7 +571,11 @@ what you would run first and why it is first.
 one or two sentences someone can judge). When B needs translations, show them beside B and save
 them with `set_translations` in the same yes, before `propose_test`. For an `image` variable, B is
 the `url` of a new image you uploaded with `upload_image` (show it to the person first), or `values: []`
-when the person will upload B themselves on the idea's page; an image needs no translations. The tool checks that the variable exists in the latest
+when the person will upload B themselves on the idea's page; an image needs no translations.
+To try several values of one variable at once (each design of a `choice`, three wordings of a
+headline), send 2 to 4 values: the test shows A and each of them (B, C, D, E), split equally, and
+the best one wins. It needs more users than an A/B test, about 1,000 viewers on every side, so size
+`check_in_days` by the number of sides. Several variables that make one idea stay A/B. The tool checks that the variable exists in the latest
 version and that the values fit its type; fix and retry on a refusal. The suggestion appears in the
 dashboard under **Agent**. After proposing, show the person the idea (the variable, A and B, the
 share of users who see B and the check-in days) and ask whether to start it now. On a clear yes in

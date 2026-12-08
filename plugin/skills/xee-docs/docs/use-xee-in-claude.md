@@ -119,7 +119,8 @@ Say the app and paywall by the IDs you see in the dashboard. A few to start with
 | `sync_products` | Reads products from App Store Connect into Xee, for the whole app or one product. |
 | `edit_product` | Changes a product's reference name, US price or a display name. With Sync with App Store Connect on, the change goes to Apple first; off, it stays in Xee. |
 | `get_test_results` | The tests on a paywall or a view, with the numbers for each arm, each arm's chance to be best, how many days the test has run, and when the agent looks at it next. A view test also shows its goal and, per arm, who reached it. |
-| `propose_test` | Suggests a test for you to start, on a paywall or a view (with the event that judges it), with how many users see B and when to look at the results. Claude never starts a test itself; on To decide, Approve and start creates and starts it in one step. |
+| `propose_test` | Suggests a test for you to start, on a paywall or a view (with the event that judges it), with how many users see B and when to look at the results. It waits on To decide, where Approve and start creates and starts it in one step. |
+| `start_test` | Starts a test Claude suggested, once you say yes in your chat with it, as Approve and start does. The dashboard's chat can do it too. One test runs per paywall or view. |
 | `list_memories` | What the agent remembers about the app's tests: your team's notes first, then every finished or continued test and the learnings from its check-ins. |
 | `save_memory` | Saves one learning about the app, in a sentence your team can read and edit in App settings, Memory. |
 | `recommend` | At a check-in on a running test: keep it running and look again in some days, or recommend finishing with B or A. A finish waits for you on To decide; nothing stops until you choose Finish. |

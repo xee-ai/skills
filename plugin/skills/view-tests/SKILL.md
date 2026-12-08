@@ -201,7 +201,8 @@ it on the view's page. A new view needs no `create_view` first: the first push c
 whose change is a real hypothesis about the flow (fewer screens, a clearer first title, Skip shown
 or not). Call `propose_test` with `paywall` set to the view's ID, the `key`, the values, a reason,
 and `goal`: `{ event, match? }` for one of the view's declared events, or `"revenue"`. Say it is a
-hypothesis. The person starts it from Agent in the dashboard.
+hypothesis. Show the person the idea and ask whether to start it now: on a clear yes, call
+`start_test` with the `proposal` id; otherwise it waits under Agent in the dashboard, where they start it.
 
 **Reading results.** `get_test_results` with the view's ID gives the test's `goal` and, per arm,
 `viewers`, `converted` (viewers who then sent the goal event; for goal `"revenue"`, viewers who then

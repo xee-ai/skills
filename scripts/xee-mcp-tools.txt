@@ -24,6 +24,7 @@ sync_products
 edit_product
 get_test_results
 propose_test
+start_test
 get_app
 create_app
 use_saved_key

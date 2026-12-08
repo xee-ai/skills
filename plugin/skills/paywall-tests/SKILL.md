@@ -494,9 +494,11 @@ what you would run first and why it is first.
 one or two sentences someone can judge). When B needs translations, show them beside B and save
 them with `set_translations` in the same yes, before `propose_test`. The tool checks that the variable exists in the latest
 version and that the values fit its type; fix and retry on a refusal. The suggestion appears in the
-dashboard under **Agent**. After proposing, tell them how it goes on: **Approve and start** shows
-the first value as B, the share of users who see it and the check-in days, all editable, and
-starts the test at once. You do not start it. Propose one at a time, since only one test can run per paywall.
+dashboard under **Agent**. After proposing, show the person the idea (the variable, A and B, the
+share of users who see B and the check-in days) and ask whether to start it now. On a clear yes in
+this chat, call `start_test` with the `proposal` id `propose_test` answered: the test starts at once.
+Without that yes, do not start it; it waits under **Agent**, where **Approve and start** starts it
+with B, the split and the days all editable. Propose one at a time, since only one test can run per paywall.
 
 ## Mode C: read results
 

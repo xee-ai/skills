@@ -93,10 +93,11 @@ Everything else works as for a paywall: one running test per view, two arms, tra
 
 ## Claude's part
 
-Claude can read results with `get_test_results` and suggest a test with `propose_test`, but it never starts, ships or stops one.
+Claude can read results with `get_test_results`, suggest a test with `propose_test`, and start the test it suggested with `start_test` when you say yes in your chat with it, in Claude Code or in the dashboard's chat. It never ships or stops a test.
 
 1. Claude sends the paywall or view, the variable and one or more values to try, with a reason. The value must fit the variable's type in the latest version. For a view, Claude also names the goal, one of the view's declared events.
 2. The suggestion appears in the dashboard under **Agent**.
-3. **Approve and start** shows B, the share of users who see it and the check-in days, all editable, and starts the test in one step. **Skip** sets it aside, with a reason if you like.
+3. Claude shows you the idea and asks whether to start it. Say yes and it starts the test at once with `start_test`.
+4. Or start it yourself: **Approve and start** shows B, the share of users who see it and the check-in days, all editable, and starts the test in one step. **Skip** sets it aside, with a reason if you like.
 
-Ask in plain words, for example: *Suggest a test for the headline of the "main" paywall and propose it in Xee.* To connect Claude, see [Use Xee in Claude](/docs/use-xee-in-claude).
+Ask in plain words, for example: *Suggest a test for the headline of the "main" paywall and start it in Xee.* To connect Claude, see [Use Xee in Claude](/docs/use-xee-in-claude).

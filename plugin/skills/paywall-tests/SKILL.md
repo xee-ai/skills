@@ -72,7 +72,7 @@ Verify against the live docs; these are the values to expect.
 
 | Thing | Rule |
 | --- | --- |
-| Variable types | `string`, `int`, `double`, `bool`, `string_list`, `image` (JSON string, whole number, number, boolean, list of strings, the `url` `upload_image` answered). An `int` default must be a whole number. |
+| Variable types | `string`, `int`, `double`, `bool`, `string_list`, `image`, `color`, `choice` (JSON string, whole number, number, boolean, list of strings, the `url` `upload_image` answered, `"#RRGGBB"` or `"#RRGGBBAA"`, one of the variable's `options`). An `int` default must be a whole number; a `choice` declares `options`, 2 to 10 names like keys, and its default is one of them. |
 | Key | `^[a-z][a-z0-9_]{0,39}$`, unique in the version. Choose it once; a rename costs a running test. |
 | Limits | 100 variables, 500 KB of `html`. Images go up with `upload_image` (2 MB each) and do not count toward the 500 KB. |
 | `html` | A static preview of the view. Each element that shows a variable carries `data-xee="key"`. A marker with no matching variable refuses the push. A variable with no marker is allowed. |
@@ -400,7 +400,62 @@ writing a style:
   ```
 
   When the bundled image changes, upload it again and update `heroA` and the pushed default
-  together, or users would download the old one. Every SDK version reads it, since the value is a string. Size it as the view does: `.resizable()`
+  together, or users would download the old one. Every SDK version reads it, since the value is a string.
+- A color someone may want to test (the main button, a background, an accent) becomes a variable
+  of type `color`, its default the code's color as `"#RRGGBB"`. The code reads it as a string and
+  keeps its own color when the value is not one:
+  `let ctaColor = Color(hex: view.config.string("cta_color", default: "#7C3AED")) ?? Color("AccentColor")`
+  (add a small `Color(hex:)` initializer if the project has none). In the html, the element that
+  shows it is marked as usual and styled through a CSS variable with the default as fallback:
+  `<button data-xee="cta_color" style="background: var(--xee-cta_color, #7C3AED)">`; the dashboard
+  sets `--xee-cta_color` to draw B.
+- A design the code can draw in a few ways (plans as a list or as cards, a button style, where the
+  close button sits, a whole screen in two versions) becomes a variable of type `choice` with
+  `options`, the names of the ways the code knows, and its default the one shipped today. The code
+  switches on the string and falls back to the default for a name it does not know:
+  `switch view.config.string("plan_layout", default: "list") { case "cards": PlanCards(); default: PlanList() }`.
+  Only add an option the code really draws: a test can pick only declared options, and the agent
+  cannot invent one. In the html, wrap every option in the marked element, each in an element
+  with `data-xee-option="name"` and no display style of its own, all but the default `hidden`:
+  `<div data-xee="plan_layout"><div data-xee-option="list">…</div><div data-xee-option="cards" hidden>…</div></div>`.
+- A text that shows a price (a plan's price line, the button "Start for {price}/{period}") writes
+  the price with placeholders the app fills from the plan's StoreKit product, never a typed amount,
+  so a test can change the wording and every country gets its own currency: `{price}` and
+  `{period}` (`"{price}/{period}"` reads "$59.99/year"), `{price_per_day}`, `{price_per_week}`,
+  `{price_per_month}`, `{price_per_year}` (the price spread over that span, as "$1.15"), and `{trial}`
+  (the free trial, "3 days", empty when there is none). Xee refuses a misspelt one. Add one
+  function the price texts go through, if the project has none:
+
+  ```swift
+  func priceText(_ template: String, for product: Product) -> String {
+      func days(_ p: Product.SubscriptionPeriod) -> Decimal {
+          let unit: Decimal = switch p.unit { case .day: 1; case .week: 7; case .month: 30; case .year: 365; @unknown default: 0 }
+          return unit * Decimal(p.value)
+      }
+      func words(_ p: Product.SubscriptionPeriod) -> String {
+          let unit = switch p.unit { case .day: "day"; case .week: "week"; case .month: "month"; case .year: "year"; @unknown default: "" }
+          return p.value == 1 ? unit : "\(p.value) \(unit)s"
+      }
+      let style = product.priceFormatStyle
+      let period = product.subscription?.subscriptionPeriod
+      let span = period.map(days) ?? 0
+      func per(_ d: Decimal) -> String { span > 0 ? (product.price / span * d).formatted(style) : product.displayPrice }
+      let offer = product.subscription?.introductoryOffer
+      let trial = offer?.paymentMode == .freeTrial ? offer.map { words($0.period) } ?? "" : ""
+      return template
+          .replacingOccurrences(of: "{price_per_day}", with: per(1))
+          .replacingOccurrences(of: "{price_per_week}", with: per(7))
+          .replacingOccurrences(of: "{price_per_month}", with: per(30))
+          .replacingOccurrences(of: "{price_per_year}", with: per(365))
+          .replacingOccurrences(of: "{price}", with: product.displayPrice)
+          .replacingOccurrences(of: "{period}", with: period.map(words) ?? "")
+          .replacingOccurrences(of: "{trial}", with: trial)
+  }
+  ```
+
+  Then `Text(priceText(config.string("plan_price", default: "{price}/{period}"), for: product))`.
+  Localize the period words the way the project localizes its other text. In the html, draw the
+  text filled in with the product's price as the dashboard shows it, so the preview reads as the app does. Size it as the view does: `.resizable()`
   alone stretches to the frame, `.aspectRatio(contentMode: .fill)` or `.scaledToFill()` is
   `object-fit:cover`, `.fit` is `contain`; a template image (`.renderingMode(.template)`) takes its
   `foregroundStyle` color.

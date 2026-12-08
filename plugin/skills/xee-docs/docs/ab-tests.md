@@ -91,6 +91,17 @@ A [view](/docs/views) has no products, so a test on one is judged by a **goal**:
 
 Everything else works as for a paywall: one running test per view, two arms, traffic from 5 to 95%, and the same rules when Claude pushes a new version, plus one: a test **stops** when the new version no longer declares its goal (*the goal event was removed in version N*).
 
+## Color and design tests
+
+A color (a button, a background) and a design the app can draw in a few ways (plans as a list or as cards, a button style, a whole screen in two versions) can be values too. Claude makes them values when it sets the screen up.
+
+- **A color test** shows B another color. The form has a color picker and its code.
+- **A design test** shows B another of the designs the code knows. The form lists them, and only those can be picked.
+
+## Price wording tests
+
+A price on a paywall is written as text with placeholders the app fills from the plan, so a test can change how it reads without typing an amount. `{price}/{period}` reads "$59.99/year"; `{price_per_week}/week` reads "$1.15/week" for the same plan. The placeholders are `{price}`, `{period}`, `{price_per_day}`, `{price_per_week}`, `{price_per_month}`, `{price_per_year}` and `{trial}` (the free trial, such as "3 days"). Each country sees its own currency. A misspelt placeholder is refused.
+
 ## Image tests
 
 A paywall's or view's picture can be a value too (Claude makes it one when it sets the screen up), so a test can show B a different image.

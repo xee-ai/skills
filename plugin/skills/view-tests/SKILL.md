@@ -68,7 +68,7 @@ Verify against the live docs; these are the values to expect.
 | Reading | `let view = await Xee.getView("onboarding")`, once where the flow starts. It never throws; when it cannot load it returns the code's defaults. `view.config.string/int/double/bool/stringList("key", default:)`. |
 | Logging | `await Xee.logShowView(view)` once, when the first screen appears. Without it a test has no viewers. |
 | Events | `Xee.track("name", properties: [...])`, never throws. Names `^[a-z][a-z0-9_]{0,63}$`; up to 20 properties, keys `^[a-z][a-z0-9_]{0,39}$`, values text (up to 255), whole number, number or bool. `Xee.time("name")` makes the next `track` of that name carry `duration_ms`. |
-| Variables | As for a paywall: `string`, `int`, `double`, `bool`, `string_list`, `image` (read as `string`, see `paywall-tests` on images); keys `^[a-z][a-z0-9_]{0,39}$`; up to 100. |
+| Variables | As for a paywall: `string`, `int`, `double`, `bool`, `string_list`, `image`, `color`, `choice` (each read as `string`; see `paywall-tests` on images, colors and choices); keys `^[a-z][a-z0-9_]{0,39}$`; up to 100. |
 | `html` | One `<section data-xee-screen="id">` per screen, 1 to 20, IDs snake case and unique; `data-xee="key"` on each element that shows a variable. 500 KB at most. |
 | `events` (declared) | 1 to 30 steps in funnel order: `event`, optional `match` (up to 3 properties that narrow it), `label` (1 to 60 characters). No two with the same `event` and `match`. |
 | `products` | None. A push with products is refused. |

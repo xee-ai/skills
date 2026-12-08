@@ -72,7 +72,7 @@ Verify against the live docs; these are the values to expect.
 
 | Thing | Rule |
 | --- | --- |
-| Variable types | `string`, `int`, `double`, `bool`, `string_list` (JSON string, whole number, number, boolean, list of strings). An `int` default must be a whole number. |
+| Variable types | `string`, `int`, `double`, `bool`, `string_list`, `image` (JSON string, whole number, number, boolean, list of strings, the `url` `upload_image` answered). An `int` default must be a whole number. |
 | Key | `^[a-z][a-z0-9_]{0,39}$`, unique in the version. Choose it once; a rename costs a running test. |
 | Limits | 100 variables, 500 KB of `html`. Images go up with `upload_image` (2 MB each) and do not count toward the 500 KB. |
 | `html` | A static preview of the view. Each element that shows a variable carries `data-xee="key"`. A marker with no matching variable refuses the push. A variable with no marker is allowed. |
@@ -381,7 +381,26 @@ writing a style:
   or GIF up to 2 MB. Upload each file once and reuse its url; the same file always gets the same
   url, so a later push can link it again without uploading. If `upload_image` fails, inline the
   file as a `data:` URI instead, keeping all inlined images well under the 500 KB `html` limit,
-  or draw a placeholder of the same size and say so. Size it as the view does: `.resizable()`
+  or draw a placeholder of the same size and say so. An image someone may want to test (the hero,
+  a background) becomes a variable of type `image`: its default is the `url` of the image the app
+  ships, its marker goes on the `<img data-xee="hero" src="<url>">` itself. In the code, that url is
+  the default and means "the bundled image": users who get it see `Image("hero")` at once, with no
+  download; only another url (a test's B, a shipped winner, an edit in the dashboard) is downloaded,
+  with the bundled image shown while it loads and if it fails:
+
+  ```swift
+  let heroA = "<the url upload_image answered for hero.png>"
+  let hero = view.config.string("hero_image", default: heroA)
+  if hero == heroA {
+      Image("hero").resizable().scaledToFit()
+  } else {
+      AsyncImage(url: URL(string: hero)) { $0.resizable().scaledToFit() }
+        placeholder: { Image("hero").resizable().scaledToFit() }
+  }
+  ```
+
+  When the bundled image changes, upload it again and update `heroA` and the pushed default
+  together, or users would download the old one. Every SDK version reads it, since the value is a string. Size it as the view does: `.resizable()`
   alone stretches to the frame, `.aspectRatio(contentMode: .fill)` or `.scaledToFill()` is
   `object-fit:cover`, `.fit` is `contain`; a template image (`.renderingMode(.template)`) takes its
   `foregroundStyle` color.
@@ -492,7 +511,9 @@ what you would run first and why it is first.
 **Confirm point 3.** Propose with `propose_test` only the ones the person asked for or agreed to
 (`app`, `paywall`, `key`, `values` as a non-empty list of the variable's type, `why` as the reason in
 one or two sentences someone can judge). When B needs translations, show them beside B and save
-them with `set_translations` in the same yes, before `propose_test`. The tool checks that the variable exists in the latest
+them with `set_translations` in the same yes, before `propose_test`. For an `image` variable, B is
+the `url` of a new image you uploaded with `upload_image` (show it to the person first), or `values: []`
+when the person will upload B themselves on the idea's page; an image needs no translations. The tool checks that the variable exists in the latest
 version and that the values fit its type; fix and retry on a refusal. The suggestion appears in the
 dashboard under **Agent**. After proposing, show the person the idea (the variable, A and B, the
 share of users who see B and the check-in days) and ask whether to start it now. On a clear yes in

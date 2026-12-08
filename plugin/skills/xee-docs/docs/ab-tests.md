@@ -91,6 +91,16 @@ A [view](/docs/views) has no products, so a test on one is judged by a **goal**:
 
 Everything else works as for a paywall: one running test per view, two arms, traffic from 5 to 95%, and the same rules when Claude pushes a new version, plus one: a test **stops** when the new version no longer declares its goal (*the goal event was removed in version N*).
 
+## Image tests
+
+A paywall's or view's picture can be a value too (Claude makes it one when it sets the screen up), so a test can show B a different image.
+
+- **In the dashboard**, the new-test form asks for B as an image: drop a PNG, JPEG, WebP or GIF of up to 2 MB, at twice the size the app draws it.
+- **The agent** can suggest an image test, but it can't make the picture: its idea says what B should show, and you upload B on the idea's page before you approve it.
+- **Claude** can make or pick the new image, send it to Xee, and start the test once you say yes.
+
+An image needs no translations. Apps read an image value as text (its address), so every SDK version works.
+
 ## Claude's part
 
 Claude can read results with `get_test_results`, suggest a test with `propose_test`, and start the test it suggested with `start_test` when you say yes in your chat with it, in Claude Code or in the dashboard's chat. It never ships or stops a test.

@@ -1,6 +1,6 @@
 ---
 name: xee-migration
-description: Use when someone with a live iOS app wants to replace Adapty, RevenueCat or hand-written StoreKit purchase code with Xee. Triggers on "migrate from Adapty to Xee", "replace Adapty with Xee", "switch from RevenueCat", "remove Adapty from my app", "move my subscribers to Xee", "stop using Adapty", "I already have Adapty paywalls and purchases". Inventories the old SDK's calls, writes a call-by-call replacement plan for approval, then moves in phases (Xee setup, paywall content, parallel access with a one-time restore, purchases, notification URL, removal), each with a way back. Edits, switches and removes nothing without a yes at that step. Not for a fresh integration (`xee-integration`), paywall values or tests (`paywall-tests`), a purchase that fails (`purchase-testing`) or a docs question (`xee-docs`).
+description: Use when someone with a live iOS or Android app wants to replace Adapty, RevenueCat or hand-written StoreKit or Google Play Billing purchase code with Xee. Triggers on "migrate from Adapty to Xee", "replace Adapty with Xee", "switch from RevenueCat", "remove Adapty from my app", "move my subscribers to Xee", "stop using Adapty", "I already have Adapty paywalls and purchases". Inventories the old SDK's calls, writes a call-by-call replacement plan for approval, then moves in phases (Xee setup, paywall content, parallel access with a one-time restore, purchases, notification URL, removal), each with a way back. Edits, switches and removes nothing without a yes at that step. Not for a fresh integration (`xee-integration`), paywall values or tests (`paywall-tests`), a purchase that fails (`purchase-testing`) or a docs question (`xee-docs`).
 ---
 
 # xee-migration
@@ -19,9 +19,11 @@ call mapping**, and they change. This skill holds the order, the warnings and wh
 what; it never holds Xee SDK snippets. Before each phase and before writing any code, fetch
 the pages named under "Read the docs first".
 
-**Platform.** This skill covers iOS only (Swift, Swift Package Manager, iOS 15+). Moving an Android
-app to Xee is not covered by this skill yet. For Android, Flutter, React Native or anything
-else, say so in the first reply and stop.
+**Platform.** This skill covers native iOS (Swift, Swift Package Manager, iOS 15+) and native
+Android (Kotlin or Java, Gradle, Android 6+). The steps below are written for iOS; for an
+Android project, follow them with the changes in "Android" near the end. For Flutter, React
+Native or anything else, say so in the first reply and stop. An app on both stores is one Xee
+app: migrate each platform's project on its own, iOS and Android pages apart.
 
 ## How you sound
 
@@ -382,6 +384,45 @@ two things only they can do: delete or archive the old provider's keys when they
 keep the old account until the last old build is gone if they want its history.
 
 **Back-out:** revert the commit before release. After release, a new release.
+
+## Android
+
+Everything above holds, with these changes. Where they disagree, this section wins for Android.
+
+- **Docs.** `android-migrate-to-xee` replaces `migrate-to-xee`. Fetch the `android-*` page in
+  place of each iOS page: `android-install`, `android-google-play-setup`,
+  `android-get-paywall`, `android-log-paywall-views`, `android-identify-users`,
+  `android-subscription-status`, `android-make-purchases`, `android-sandbox-testing`,
+  `android-troubleshooting`. `claude-builds-paywall` is shared.
+- **Step 0.** Match the app by package name, which the MCP does not show: take the app the user
+  names, or the one whose name fits. The MCP shows neither the Google Play setup nor products'
+  Google IDs, so **ask the user to confirm in the dashboard** that App settings, Android shows
+  Google Play connected (package name, service account key, notifications) and that every
+  product the old SDK sells has its Google product ID and base plan ID. Say what each missing
+  piece breaks, from `android-google-play-setup`. Without the service account Xee cannot read
+  a purchase the old SDK sold. Skip `get_product`, `sync_products` and every App Store Connect
+  comparison: they read App Store Connect only.
+- **Inventory.** Search Kotlin and Java files and the Gradle files:
+
+  ```bash
+  grep -rnE "import (com\.adapty|com\.revenuecat|com\.android\.billingclient)" --include=*.kt --include=*.java .
+  grep -rniE "adapty|revenuecat|billingclient" --include=*.gradle --include=*.kts --include=*.toml .
+  grep -rnE "Adapty\.|AdaptyUI\.|Purchases\.(sharedInstance|configure)|BillingClient|launchBillingFlow|acknowledgePurchase|consumeAsync" --include=*.kt --include=*.java .
+  ```
+
+- **Running both.** There is no observer mode on Android and none is needed: the page says why.
+  While the old SDK still sells, the app reports each of its purchases to Xee as the page
+  shows. Say this to the user in place of the observer-mode answer.
+- **The notification URL becomes the Pub/Sub topic.** Google sends notifications to the one
+  topic named in Play Console. Decision 1 becomes: is that topic in the user's own Google Cloud
+  project (then Xee gets a second subscription and nobody loses anything) or in one they cannot
+  open (then switching the topic cuts the old SDK off)? Phase 5 follows the page. Changing the
+  topic or its subscriptions waits for a yes, like moving the URL.
+- **Decisions 3 and 4.** Minimum is Android 6 (API 23) with `targetSdk` 35 or later. Restore
+  shows no system prompt on Android; the SDK also reports the Google account's purchases at
+  every launch, which the page describes.
+- **Testing** uses a Google Play license tester and a testing track, from
+  `android-sandbox-testing`, not an Apple sandbox account.
 
 ## What to watch
 

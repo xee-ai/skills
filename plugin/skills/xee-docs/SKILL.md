@@ -51,6 +51,7 @@ in it) or a 404. Use a slug from the table or from `list_docs`. If `list_docs` s
 | Views (onboarding and other screens without products), `getView`, `logShowView`, a view's versions and what Claude sends | `views` | What a view is, reading its values with the code's defaults, logging it, declared events, `push_view` fields |
 | Analytics events, `track`, `time`, event names and properties, the funnel | `track-events` | `Xee.track` and `Xee.time`, the naming and property rules, where events show, what Xee does not do |
 | Replacing Adapty or RevenueCat, moving subscribers | `migrate-to-xee` | Replacing Adapty/RevenueCat: call mapping, phases, existing subscribers |
+| The same for an Android app | `android-migrate-to-xee` | Adapty's Android calls mapped to Xee's, the phases with Google Play, the Pub/Sub topic, existing subscribers |
 | What the Xee MCP is, how to connect it, its tool list | `use-xee-in-claude` | Token, `claude mcp add`, every MCP tool and what it does, Apple key roles for editing products, connection problems |
 | How Claude builds a paywall, version fields and rules | `claude-builds-paywall` | `push_paywall` fields, variable types and key rules, `base_version`, test carry-over rules, Swift code to read the values |
 | What a paywall version saves (preview, values, products), how the preview is drawn, the paywall page: take a value out of testing, add or remove products | `paywall-design` | the preview's size, state, fonts, colors and controls; the **×** on a value; the Products card |

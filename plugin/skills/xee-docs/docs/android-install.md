@@ -1,7 +1,7 @@
 Add the Xee SDK to your Android app with Gradle, then activate it once at launch with your SDK key. Every other SDK call depends on this step.
 
 > [!IMPORTANT]
-> The Android SDK is not on Maven Central yet. Before you release, run the checks in [Test Android purchases](/docs/android-sandbox-testing) with a Google Play license tester.
+> Before you release, run the checks in [Test Android purchases](/docs/android-sandbox-testing) with a Google Play license tester.
 
 ## Requirements
 
@@ -11,15 +11,29 @@ Add the Xee SDK to your Android app with Gradle, then activate it once at launch
 
 ## Add the SDK
 
-Until the first release, build the library from the SDK repository with `./gradlew :xee:publishToMavenLocal`, then add it:
+The SDK is served from Xee's own Maven repository. Add the repository once, then the dependency:
 
 ```kotlin
-// settings.gradle.kts: add mavenLocal() to dependencyResolutionManagement.repositories
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://www.xee.ai/maven") {
+            content { includeGroup("ai.xee") }
+        }
+    }
+}
+```
+
+```kotlin
 // app/build.gradle.kts
 dependencies {
     implementation("ai.xee:xee-android:0.1.0")
 }
 ```
+
+`includeGroup` makes Gradle ask Xee's repository for Xee's library only.
 
 The SDK brings Google Play Billing with it, so do not declare another version.
 

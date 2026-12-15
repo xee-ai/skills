@@ -37,7 +37,8 @@
     { "slug": "android-google-play-setup", "nav": "2. Set up Google Play", "title": "Set up Google Play" },
     { "slug": "android-make-purchases", "nav": "3. Make purchases", "title": "Make purchases on Android" },
     { "slug": "android-subscription-status", "nav": "4. Check subscription status", "title": "Check subscription status on Android" },
-    { "slug": "android-identify-users", "nav": "5. Identify users", "title": "Identify users on Android" }
+    { "slug": "android-identify-users", "nav": "5. Identify users", "title": "Identify users on Android" },
+    { "slug": "android-migrate-to-xee", "nav": "Migrate to Xee", "title": "Migrate an Android app from another SDK" }
   ] },
   { "section": "Paywalls", "pages": [
     { "slug": "android-get-paywall", "nav": "Get a paywall and its values", "title": "Get a paywall and its values on Android" },
